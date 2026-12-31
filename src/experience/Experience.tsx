@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Canvas, useThree } from '@react-three/fiber'
-import { CameraControls, CameraControlsImpl, ContactShadows, Html, Line, RoundedBox } from '@react-three/drei'
+import { CameraControls, CameraControlsImpl, ContactShadows, Line, RoundedBox, useCursor } from '@react-three/drei'
 import { MathUtils, PCFShadowMap } from 'three'
 import { stops, type StopId } from '../content/journey-stops'
 
@@ -39,10 +39,12 @@ function Tree({ x, z, scale = 1 }: { x: number; z: number; scale?: number }) {
 }
 
 function Pavilion({ index, active, onNavigate }: { index: number; active: boolean; onNavigate: (id: StopId) => void }) {
+  const [hovered, setHovered] = useState(false)
+  useCursor(hovered)
   const stop = stops[index]
   const [x, , z] = stop.position
-  return <group position={[x, 0.12, z]}>
-    <Block position={[0, 0, 0]} size={[3.5, 0.22, 2.9]} color={active ? '#d9b78c' : '#e5dfcd'} />
+  return <group position={[x, 0.12, z]} onClick={(event) => { event.stopPropagation(); onNavigate(stop.id) }} onPointerOver={(event) => { event.stopPropagation(); setHovered(true) }} onPointerOut={() => setHovered(false)}>
+    <Block position={[0, 0, 0]} size={[3.5, 0.22, 2.9]} color={active || hovered ? '#d9b78c' : '#e5dfcd'} />
     {index === 0 ? <group>
       <Block position={[0, 0.35, 0]} size={[2.8, 0.6, 1.8]} color="#bd7455" />
       <Block position={[0, 0.72, 0]} size={[3, 0.2, 2]} color="#f4ead8" />
@@ -60,9 +62,6 @@ function Pavilion({ index, active, onNavigate }: { index: number; active: boolea
       {index === 5 && [-0.85, 0, 0.85].map((px, i) => <group key={px}><Block position={[px, 0.8, 0]} size={[0.6, 0.9, 0.7]} color="#c6d0cc" /><mesh position={[px, 1.5, 0]} castShadow><sphereGeometry args={[0.25 + i * 0.03, 16, 16]} /><meshStandardMaterial color="#bb8e62" roughness={0.5} /></mesh></group>)}
       {index === 6 && <><Block position={[-0.8, 0.7, 0.2]} size={[0.8, 0.8, 0.8]} color="#a4ac8e" /><Block position={[0.8, 0.7, 0.2]} size={[0.8, 0.8, 0.8]} color="#a4ac8e" /><Block position={[0, 0.6, 0.3]} size={[0.6, 0.15, 0.7]} color="#a88963" /></>}
     </>}
-    <Html position={[0, 2.9, 0]} center distanceFactor={26} zIndexRange={[2, 0]}>
-      <button className={`scene-label ${active ? 'selected' : ''}`} tabIndex={-1} aria-hidden="true" onClick={() => onNavigate(stop.id)}><span>{String(index + 1).padStart(2, '0')}</span>{stop.short}</button>
-    </Html>
   </group>
 }
 

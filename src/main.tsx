@@ -4,4 +4,5 @@ import './styles/tokens.css'
 import './styles/globals.css'
 import './styles/campus.css'
 
-createRoot(document.getElementById('root')!).render(<App />)
+createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
+import { StrictMode } from 'react'

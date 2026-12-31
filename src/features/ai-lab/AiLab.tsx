@@ -44,7 +44,7 @@ export function AiLab({ adapter = demoAgent }: { adapter?: AgentAdapter }) {
           </div>
         </form>
         <div className="agent-output" aria-live="polite" aria-busy={pending}>
-          {pending ? <p role="status">Preparing a predetermined example. No AI service is being contacted.</p> : error ? <p role="alert" className="error-message">{error}</p> : result ? <><span className="eyebrow">{result.mode === 'demo' ? 'PREDETERMINED DEMO RESPONSE' : 'LIVE RESPONSE'}</span><p>{result.text}</p></> : <p className="muted">Your example will appear here. Try a prompt to see what this kind of assistant could do.</p>}
+          {pending ? <p role="status">{adapter.mode === 'demo' ? 'Preparing a predetermined example. No AI service is being contacted.' : 'Waiting for the configured AI service…'}</p> : error ? <p role="alert" className="error-message">{error}</p> : result ? <><span className="eyebrow">{result.mode === 'demo' ? 'PREDETERMINED DEMO RESPONSE' : 'LIVE RESPONSE'}</span><p>{result.text}</p></> : <p className="muted">Your example will appear here. Try a prompt to see what this kind of assistant could do.</p>}
         </div>
         <p className="privacy-note"><ShieldCheck size={14} aria-hidden="true" />{adapter.mode === 'demo' ? 'Local-only demo. No prompt storage, tracking, or API calls.' : 'Review outputs and verify important information before use.'}</p>
       </div>

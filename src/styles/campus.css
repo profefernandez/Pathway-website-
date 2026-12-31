@@ -50,10 +50,7 @@
 .hero-footnote { display: flex; align-items: center; gap: 6px; color: #626c59; font-size: 9px; margin-top: 19px; }
 .experience { position: absolute; z-index: var(--layer-scene); width: 76%; height: 100%; right: -13%; top: -5px; touch-action: pan-y; }
 .experience canvas { touch-action: pan-y; }
-.scene-label { display: flex; align-items: center; gap: 6px; white-space: nowrap; padding: 5px 8px; background: #fffdf2ed; color: #48523e; box-shadow: var(--shadow-float); border: 1px solid #d9decb; border-radius: 5px; font-size: 8px; }
-.scene-label > span { color: #9c6443; font-size: 7px; }
-.scene-label.selected { background: #40503d; border-color: #40503d; color: white; }
-.scene-label.selected > span { color: #e5c4a0; }
+.experience.simplified { width: 57%; right: 0; }
 .scene-instruction { position: absolute; bottom: 26px; left: 30%; display: flex; align-items: center; gap: 6px; font-size: 9px; color: #637056; pointer-events: none; }
 .hero-corner { position: absolute; right: 25px; top: 22px; display: flex; flex-direction: column; align-items: center; gap: 1px; color: #829075; font-size: 8px; }
 .prototype-label { position: absolute; left: 36px; bottom: 18px; font-size: 7px; letter-spacing: 0.09em; color: #6c775f; }
@@ -96,3 +93,4 @@
   .site-body main { padding: 0 16px; }.workspace-top { min-height: 62px; font-size: 8px; gap: 4px; }.workspace-top > span { gap: 5px; }.view-toggle { font-size: 9px; padding: 6px 9px; }.hero { min-height: 710px; }.hero-copy { padding: 27px 24px 35px; }.hero-copy h1 { font-size: clamp(2.1rem, 8.3vw, 3rem); margin: 22px 0 18px; }.hero-copy > p { font-size: 12px; max-width: 280px; }.hero-copy .button { min-height: 43px; }.experience { height: 355px; bottom: 10px; }.scene-instruction { left: 21%; font-size: 8px; bottom: 18px; }.journey-location strong { font-size: 10px; }.journey-location small { font-size: 6px; }.journey-location .location-number { width: 28px; height: 28px; }.journey-bar { gap: 5px; padding: 12px; }.next-stop { font-size: 10px; gap: 5px; }.travel-controls .icon-button { width: 28px; }.site-footer { font-size: 8px; }.site-footer > span:nth-child(2) { display: none; }.stop-content { margin-top: 26px; }
   .map-place { font-size: 8px; padding: 5px 7px; }.campus-map { inset: 6% 12% 13%; }.map-place-6 { left: 33%; }.map-caption { bottom: -39px; }
 }
+@media (max-width: 900px) { .experience.simplified { width: 100%; right: 0; } }

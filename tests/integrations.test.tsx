@@ -85,6 +85,9 @@ describe('cinema', () => {
     expect(video).not.toHaveAttribute('autoplay')
     expect(video).toHaveAttribute('poster', '/media/poster.webp')
     expect(container.querySelector('track')).toHaveAttribute('kind', 'captions')
+    fireEvent.error(container.querySelector('track')!)
+    expect(screen.getByRole('alert')).toHaveTextContent('captions couldn’t be loaded')
+    fireEvent.load(container.querySelector('track')!)
     expect(screen.getByRole('status')).toHaveTextContent('Loading video')
     fireEvent.loadedMetadata(video)
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
@@ -92,6 +95,11 @@ describe('cinema', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('couldn’t be loaded')
     await user.click(screen.getByRole('button', { name: 'Retry video' }))
     expect(screen.getByRole('status')).toHaveTextContent('Loading video')
+  })
+  it('does not require video-host CORS when captions are unconfigured', () => {
+    const { container } = render(<Cinema config={{ ...emptyConfig, videoUrl: 'https://example.com/film.mp4' }} />)
+    expect(container.querySelector('video')).not.toHaveAttribute('crossorigin')
+    expect(screen.getByText(/Captions not configured/)).toBeInTheDocument()
   })
 })
 
