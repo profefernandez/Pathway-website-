@@ -28,7 +28,12 @@ export default function App() {
     setMenuOpen(false)
   }, [])
   useEffect(() => {
-    const onHashChange = () => navigate(stopFromHash(window.location.hash))
+    const onHashChange = () => {
+      const id = stopFromHash(window.location.hash)
+      setCurrent(id)
+      setVisited((previous) => new Set([...previous, id]))
+      setMenuOpen(false)
+    }
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [navigate])
