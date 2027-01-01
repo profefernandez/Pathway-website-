@@ -21,6 +21,10 @@ export default function App() {
     if (window.location.hash !== `#${id}`) window.location.hash = id
     setCurrent(id)
     setVisited((previous) => new Set([...previous, id]))
+    if (id === previousStop.current) {
+      heading.current?.focus({ preventScroll: true })
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
     setMenuOpen(false)
   }, [])
   useEffect(() => {
